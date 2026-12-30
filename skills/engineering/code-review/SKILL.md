@@ -61,7 +61,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Load `rexume` and `rex` if not already loaded. Choose the reviewer runtime/model from the user's input; if unspecified, default to `agy` Carbon High (`agy --model gemini-4-carbon-high -i '<prompt>'`).
 
-Launch **one** fresh reviewer in Rex via `rexume task start --key review-<ref> --title 'Review · <ref>' --float --interactive -- <command>` (starting the brief with `You are a worker in a shared Rex session. The coordinator owns the session name.`) and collect its report directly with `rexume task wait <id>`. On follow-up rework rounds, resume this **same** reviewer (`rexume task send <id>` / `--resume`) with the incremental diff (`<prev-sha>..HEAD`) alongside the cumulative `<fixed-point>` baseline.
+Launch **one** fresh reviewer in Rex via `rexume task start --key review-<ref> --title 'Review · <ref>' --float --interactive -- <command>` and collect its report directly with `rexume task wait <id>`. On follow-up rework rounds, resume this **same** reviewer (`rexume task send <id>` / `--resume`) with the incremental diff (`<prev-sha>..HEAD`) alongside the cumulative `<fixed-point>` baseline.
 
 **Reviewer prompt** must include the diff commands and commit list, the ticket + parent spec + prototype source paths (and any explicit spec-over-prototype overrides), the standards files from step 3, and **the smell baseline from step 3 pasted in full**, and require two independent columns plus an explicit overall verdict:
 

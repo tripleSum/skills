@@ -34,7 +34,7 @@ Stay strictly in the coordinator role: dispatch tickets, wait for the worker's f
    rexume task start --key ticket-<id> --title 'Opus · <id>' --split auto --interactive -- claude --model opus -n 'Opus · <id>' '<brief>'
    ```
 
-   Swap the command after `--` (and the title) only when the user specifies another worker/model. Start `<brief>` with `You are a worker in a shared Rex session. The coordinator owns the session name.`, pass context pointers to the ticket, parent spec, any linked prototype, and any user-requested reviewer model, and tell the worker to run `implement` end-to-end (including its `code-review` loop) on the current branch and report `PASS` or its round-3 unresolved blockers, along with any major deviations from the spec's Implementation Decisions (what changed and why).
+   Swap the command after `--` (and the title) only when the user specifies another worker/model. In `<brief>`, pass context pointers to the ticket, parent spec, any linked prototype, and any user-requested reviewer model, and tell the worker to run `implement` end-to-end (including its `code-review` loop) on the current branch and report `PASS` or its round-3 unresolved blockers, along with any major deviations from the spec's Implementation Decisions (what changed and why).
 
 5. Wait for the worker (`rexume task wait <id>`), handle the outcome, and release the worker (`rexume task release <id>`) before starting the next ticket:
    - **`PASS`**: resolve/close the ticket the way the issue tracker closes work.
